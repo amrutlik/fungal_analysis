@@ -1,0 +1,65 @@
+Fungal Phylogenomic Analysis Instructions
+Step 1: Prepare Input Files
+Transfer all genome assemblies into the analysis folder.
+
+Step 2: Setup Scripts
+Copy the following scripts into the same analysis folder:
+
+busco_analysis.sh
+
+script_phylo.py
+
+Step 3: Standardize File Extensions
+Rename all genome assembly files to use the .fasta extension (if not already).
+
+Step 4: Access Analysis Server
+Open a terminal and connect to the server at 192.168.124.27.
+
+Activate the conda environment using:
+
+bash
+Copy
+Edit
+conda activate FungalGenomeAssembly
+Step 5: Run BUSCO Pipeline
+Start the pipeline by executing:
+
+bash
+Copy
+Edit
+sh busco_analysis.sh
+Step 6: Locate Output Data
+The analysis outputs will be found in the following folders:
+
+out – contains BUSCO results and intermediate files
+
+renamed_busco_runs – contains renamed BUSCO output folders
+
+Step 7: Generate Phylogenomic Tree
+Navigate into the out folder.
+
+Ensure tree.py is present in this folder, then run it using Python from an environment with ETE3 installed:
+
+bash
+Copy
+Edit
+python tree.py
+This will generate phylogenomic tree images in PNG and SVG formats.
+
+Step 8: Combine BUSCO Summaries
+Go to the renamed_busco_runs folder and combine all BUSCO summary files using:
+
+bash
+Copy
+Edit
+cp **/*.txt >> busco_combined_summary.txt
+Step 9: Generate BUSCO Summary Graph
+Make sure busco_summary_graph.py is in the same location as busco_combined_summary.txt.
+
+Run the script to create a graphical summary:
+
+bash
+Copy
+Edit
+python busco_summary_graph.py
+
